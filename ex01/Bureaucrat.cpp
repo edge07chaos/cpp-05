@@ -37,11 +37,11 @@ void Bureaucrat::signForm(Form &form)
 	try
 	{
 		form.beSigned(*this);
-		std::cout << name << " signed " << form.getName()<<std::endl;
+		std::cout << name << " signed " << form.getName() << std::endl;
 	}
 	catch (const std::exception &e)
 	{
-		std::cout << name << " couldn't sign " << form.getName() << " because " << e.what() << std::endl;
+		std::cout << name << " couldn't sign " << form.getName() << " because " << e.what();
 	}
 }
 
@@ -83,6 +83,6 @@ const char *Bureaucrat::GradeTooLowException::what() const throw()
 
 std::ostream &operator<<(std::ostream &out, const Bureaucrat &obj)
 {
-	out << obj.getName() << ", bureaucrat grade " << obj.getGrade();
+	out << obj.getName() << ", bureaucrat grade " << obj.getGrade() << std::endl;
 	return out;
 }

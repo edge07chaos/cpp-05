@@ -13,7 +13,7 @@ Form::~Form()
 	std::cout << "Destructor called" << std::endl;
 }
 
-Form::Form(const Form &obj) : isSigned(false),
+Form::Form(const Form &obj) : isSigned(obj.isSigned),
 															signGrade(obj.signGrade),
 															execGrade(obj.execGrade),
 															name(obj.name)
@@ -38,23 +38,23 @@ Form::Form(const int signGradeParam, const int execGradeParam, const std::string
 
 	if (signGradeParam < MAX_GRADE)
 	{
-		std::cout << "sign grade Param: ";
+		std::cout << "sign grade: ";
 		throw GradeTooHighException();
 	}
 	else if (signGradeParam > MIN_GRADE)
 	{
-		std::cout << "sign grade Param: ";
+		std::cout << "sign grade: ";
 		throw GradeTooLowException();
 	}
 
 	if (execGradeParam < MAX_GRADE)
 	{
-		std::cout << "exec grade Param: ";
+		std::cout << "exec grade: ";
 		throw GradeTooHighException();
 	}
 	else if (execGradeParam > MIN_GRADE)
 	{
-		std::cout << "exec grade Param: ";
+		std::cout << "exec grade: ";
 		throw GradeTooLowException();
 	}
 }
@@ -63,8 +63,7 @@ void Form::beSigned(const Bureaucrat &bureaucrat)
 {
 	if (bureaucrat.getGrade() > signGrade)
 		throw GradeTooLowException();
-	else
-		isSigned = true;
+	isSigned = true;
 }
 
 const char *Form::GradeTooHighException::what() const throw()

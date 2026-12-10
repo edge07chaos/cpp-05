@@ -17,17 +17,17 @@ private:
 public:
 	Form();
 	~Form();
-	Form(const Form& obj);
-	Form& operator=(const Form& obj);
-	Form(const int signGradeParam, const int execGradeParam, const std::string& nameParam);
+	Form(const Form &obj);
+	Form &operator=(const Form &obj);
+	Form(const int signGradeParam, const int execGradeParam, const std::string &nameParam);
 
-	class GradeTooHighException
+	class GradeTooHighException : public std::exception
 	{
 	public:
 		virtual const char *what() const throw();
 	};
 
-	class GradeTooLowException
+	class GradeTooLowException : public std::exception
 	{
 	public:
 		virtual const char *what() const throw();
