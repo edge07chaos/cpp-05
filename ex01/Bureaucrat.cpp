@@ -1,4 +1,5 @@
 #include "Bureaucrat.hpp"
+#include "Form.hpp"
 
 Bureaucrat::Bureaucrat() : grade(150), name("Default")
 {
@@ -9,7 +10,8 @@ Bureaucrat::~Bureaucrat()
 	std::cout << "Destructor called" << std::endl;
 }
 
-Bureaucrat::Bureaucrat(const std::string &nameParam, int gradeParam) : name(nameParam){
+Bureaucrat::Bureaucrat(const std::string &nameParam, int gradeParam) : name(nameParam)
+{
 	std::cout << "Custom constructor called" << std::endl;
 	if (gradeParam < MAX_GRADE)
 		throw GradeTooHighException();
@@ -30,13 +32,25 @@ Bureaucrat &Bureaucrat::operator=(const Bureaucrat &obj)
 	return *this;
 }
 
+void Bureaucrat::signForm(Form &form)
+{
+	try
+	{
+		form.beSigned(*this);
+		std::cout << name << " signed " << form.getName()<<std::endl;
+	}
+	catch (const std::exception &e)
+	{
+		std::cout << name << " couldn't sign " << form.getName() << " because " << e.what() << std::endl;
+	}
+}
 
 void Bureaucrat::incrementGrade(void)
 {
 	if (grade == MAX_GRADE)
 		throw GradeTooHighException();
 	grade--;
-	std::cout << name << ", bureaucrat incremented to: " << grade<<std::endl;
+	std::cout << name << ", bureaucrat incremented to: " << grade << std::endl;
 }
 
 void Bureaucrat::decrementGrade(void)
@@ -44,7 +58,7 @@ void Bureaucrat::decrementGrade(void)
 	if (grade == MIN_GRADE)
 		throw GradeTooLowException();
 	grade++;
-	std::cout << name << ", bureaucrat decremented to: " << grade<<std::endl;
+	std::cout << name << ", bureaucrat decremented to: " << grade << std::endl;
 }
 
 int Bureaucrat::getGrade(void) const

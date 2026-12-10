@@ -4,6 +4,8 @@
 #include <iostream>
 #include <exception>
 
+class Form;
+
 class Bureaucrat
 {
 private:
@@ -18,6 +20,8 @@ public:
 	Bureaucrat(const Bureaucrat &obj);
 	Bureaucrat &operator=(const Bureaucrat &obj);
 	Bureaucrat(const std::string &name, int grade);
+
+	void signForm(Form &form);
 
 	class GradeTooHighException : public std::exception
 	{

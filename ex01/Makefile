@@ -1,4 +1,4 @@
-NAME = Bureaucrat
+NAME = Form
 
 #files
 OBJS = main.o Bureaucrat.o Form.o
@@ -6,7 +6,7 @@ HEADERS = Bureaucrat.hpp Form.hpp
 
 #compiler conf.
 CXX = c++
-CXXFLAGS = -Wall -Wextra -Werror -std=c++98
+CXXFLAGS = -Wall -Wextra -Werror -std=c++98 -g
 
 #commands
 DELETE = rm -rf
